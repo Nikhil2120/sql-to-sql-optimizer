@@ -1,0 +1,7 @@
+cd ~/sql_optimizer
+
+cat << 'EOF' > .gitignore
+querybrew_unified
+*.db
+*.o
+EOF
