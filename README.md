@@ -48,25 +48,5 @@ g++ -O2 -I/usr/include/postgresql querybrew_unified.cpp -o querybrew_unified -lp
 ./querybrew_unified --engine sqlite querybrew.db
 ```
 
-Enter any SQL query terminated with `;` at the `querybrew>` prompt (or `exit;` to quit).
-
-## Live Benchmark Results (PostgreSQL)
-
-### 1. Three-Table Join + Correlated Subquery (All Extensions Combined)
-| Configuration | Execution Time | Speedup |
-| :--- | :---: | :---: |
-| Original SQL (Native PostgreSQL) | 35,807.02 ms | 1.00× |
-| Vanilla QueryBrew (Materialized CTEs) | 475.20 ms | 75.35× |
-| + Selective CTE Folding | 434.61 ms | 82.39× |
-| + Adaptive Checkpoint (`ANALYZE` + Dynamic Filter) | **130.44 ms** | **274.50×** |
-
-### 2. Disjunctive (`OR`) Correlated Subquery
-| Configuration | Execution Time | Speedup |
-| :--- | :---: | :---: |
-| Original SQL (Native PostgreSQL) | 18,600.32 ms | 1.00× |
-| Vanilla QueryBrew (Materialized CTEs) | 860.20 ms | 21.62× |
-| + Selective CTE Folding | 499.76 ms | 37.22× |
-| + Adaptive Checkpoint | **298.98 ms** | **62.21×** |
-
 ## Reference
 Inspired by *QueryBrew: System-Agnostic SQL-to-SQL Query Optimization* (Schmidt et al., TUM, 2024).
